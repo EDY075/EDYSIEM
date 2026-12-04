@@ -32,73 +32,6 @@ export interface HealthResponse {
   components: Record<string, HealthComponent>;
 }
 
-// Version
-export interface VersionResponse {
-  name: string;
-  version: string;
-  environment: string;
-}
-
-// Metrics
-export interface MetricsResponse {
-  metrics: Record<string, number>;
-  components: Record<string, unknown>;
-}
-
-// Alerts (POST /alerts)
-export interface AlertCreateRequest {
-  rule_id: string;
-  title: string;
-  event_ids?: string[];
-  severity?: Severity;
-  confidence?: number;
-  risk_score?: number;
-  tags?: string[];
-}
-export interface AlertCreateResponse {
-  alert_id: string;
-  rule_id: string;
-  severity: string;
-  occurrences: number;
-  kind: "created" | "deduplicated";
-}
-
-// Incidents (POST /incidents)
-export interface AlertPayload {
-  alert_id: string;
-  rule_id?: string;
-  title?: string;
-  severity?: Severity;
-  risk_score?: number;
-  confidence?: number;
-  asset_id?: string;
-  user?: string;
-  fingerprint_hash?: string;
-  mitre?: string[];
-  ioc_ids?: string[];
-}
-export interface IncidentCreateRequest {
-  alerts: AlertPayload[];
-  title?: string;
-}
-export interface IncidentCreateResponse {
-  incident_id: string;
-  alerts_count: number;
-  kind: "created" | "deduplicated" | "no_group";
-}
-
-// Cases (POST /cases)
-export interface CaseCreateRequest {
-  incident_id: string;
-  title?: string;
-  owner?: string;
-}
-export interface CaseCreateResponse {
-  case_id: string;
-  title: string;
-  status: string;
-}
-
 // Response wrapper
 export interface ApiResponse<T = unknown> {
   success: boolean;
@@ -277,8 +210,5 @@ export const apiClient = {
   get: <T = unknown>(path: string, options?: RequestOptions) => request<T>("GET", path, options),
   post: <T = unknown>(path: string, body?: unknown, options?: RequestOptions) =>
     request<T>("POST", path, { ...options, body }),
-  put: <T = unknown>(path: string, body?: unknown, options?: RequestOptions) =>
-    request<T>("PUT", path, { ...options, body }),
-  delete: <T = unknown>(path: string, options?: RequestOptions) => request<T>("DELETE", path, options),
   authenticate: () => request<AuthIdentity>("GET", "/auth/me"),
 };
