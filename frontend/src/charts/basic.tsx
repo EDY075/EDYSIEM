@@ -6,7 +6,7 @@
  * Sprint 2.14 / WP5: legend interativa (clique alterna séries) + estado vazio.
  */
 import { useState } from "react";
-import { LineChart as RLineChart, Line, AreaChart as RAreaChart, Area, BarChart as RBarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
+import { BarChart as RBarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { colors as tokens, typography } from "../design-system/tokens";
 
 type ChartDataItem = Record<string, number | string>;
@@ -102,105 +102,6 @@ function ChartEmpty({ message }: { message?: string }) {
       }}
     >
       {message ?? "Sem dados no período"}
-    </div>
-  );
-}
-
-/* -------------------------- Security Line Chart -------------------------- */
-
-export interface SecurityLineChartProps {
-  data: ChartDataItem[];
-  xKey: string;
-  yKeys: string[];
-  height?: number;
-  colors?: string[];
-  smooth?: boolean;
-  legend?: boolean;
-  emptyMessage?: string;
-}
-
-export function SecurityLineChart({ data, xKey, yKeys, height = 240, smooth = true, legend = yKeys.length > 1, colors, emptyMessage }: SecurityLineChartProps) {
-  const palette = [tokens.accent, tokens.severity.critical, tokens.severity.high, tokens.severity.low];
-  const { hidden, toggle } = useSeriesToggle(yKeys);
-  const series = yKeys.map((key, i) => ({ key, color: (colors && colors[i]) || palette[i % palette.length] }));
-  if (data.length === 0) return <ChartEmpty message={emptyMessage} />;
-  return (
-    <div style={{ display: "flex", flexDirection: "column" }}>
-      {legend && <ChartLegend series={series} hidden={hidden} onToggle={toggle} />}
-      <ResponsiveContainer width="100%" height={height}>
-        <RLineChart data={data} margin={{ top: 12, right: 14, bottom: 2, left: 2 }}>
-          <CartesianGrid {...gridStyle} />
-          <XAxis dataKey={xKey} {...axisStyle} tickLine={false} axisLine={false} interval="preserveStartEnd" minTickGap={28} tickMargin={8} />
-          <YAxis {...axisStyle} tickLine={false} axisLine={false} width={42} tickCount={5} tickFormatter={fmt} />
-          <Tooltip content={<SecurityTooltip />} cursor={{ stroke: tokens.accent, strokeOpacity: 0.34, strokeDasharray: "3 3" }} />
-          {series.map((s) => (
-            <Line
-              key={s.key}
-              type={smooth ? "monotone" : "linear"}
-              dataKey={s.key}
-              stroke={s.color}
-              strokeWidth={2}
-              dot={false}
-              activeDot={{ r: 4, strokeWidth: 0 }}
-              hide={hidden.has(s.key)}
-            />
-          ))}
-        </RLineChart>
-      </ResponsiveContainer>
-    </div>
-  );
-}
-
-/* -------------------------- Security Area Chart -------------------------- */
-
-export interface SecurityAreaChartProps {
-  data: ChartDataItem[];
-  xKey: string;
-  yKeys: string[];
-  height?: number;
-  /** Intervalo entre ticks do eixo X (índice). Ex.: 11 → 6 rótulos em 60 pontos. */
-  xInterval?: number;
-  legend?: boolean;
-  emptyMessage?: string;
-}
-
-export function SecurityAreaChart({ data, xKey, yKeys, height = 240, xInterval = 11, legend = yKeys.length > 1, emptyMessage }: SecurityAreaChartProps) {
-  const palette = [tokens.accent, tokens.severity.critical];
-  const { hidden, toggle } = useSeriesToggle(yKeys);
-  const series = yKeys.map((key, i) => ({ key, color: palette[i % palette.length] }));
-  if (data.length === 0) return <ChartEmpty message={emptyMessage} />;
-  return (
-    <div style={{ display: "flex", flexDirection: "column" }}>
-      {legend && <ChartLegend series={series} hidden={hidden} onToggle={toggle} />}
-      <ResponsiveContainer width="100%" height={height}>
-        <RAreaChart data={data} margin={{ top: 12, right: 14, bottom: 2, left: 2 }}>
-          <CartesianGrid {...gridStyle} />
-          <XAxis
-            dataKey={xKey}
-            {...axisStyle}
-            tickLine={false}
-            axisLine={false}
-            interval={xInterval}
-            tickMargin={8}
-          />
-          <YAxis {...axisStyle} tickLine={false} axisLine={false} width={42} tickCount={4} tickFormatter={fmt} />
-          <Tooltip content={<SecurityTooltip valueFormatter={(v) => fmt(Number(v))} />} cursor={{ stroke: tokens.accent, strokeOpacity: 0.34, strokeDasharray: "3 3" }} />
-          {series.map((s) => (
-            <Area
-              key={s.key}
-              type="monotone"
-              dataKey={s.key}
-              stroke={s.color}
-              fill={s.color}
-              fillOpacity={0.16}
-              strokeWidth={2}
-              dot={false}
-              activeDot={{ r: 4, strokeWidth: 0 }}
-              hide={hidden.has(s.key)}
-            />
-          ))}
-        </RAreaChart>
-      </ResponsiveContainer>
     </div>
   );
 }
