@@ -9,14 +9,6 @@ from pydantic import BaseModel, Field
 # --- Respostas base -------------------------------------------------------
 
 
-class ApiResponse(BaseModel):
-    """Resposta padrao da API."""
-
-    data: Any = None
-    error: str | None = None
-    trace_id: str | None = None
-
-
 class HealthComponent(BaseModel):
     """Estado de um componente."""
 
@@ -154,7 +146,6 @@ __all__ = [
     "AlertCreateRequest",
     "AlertCreateResponse",
     "AlertPayload",
-    "ApiResponse",
     "CaseCreateRequest",
     "CaseCreateResponse",
     "HealthComponent",

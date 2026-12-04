@@ -47,19 +47,7 @@ class PluginDependencyError(EnrichmentError):
         )
 
 
-class EnrichmentContextError(EnrichmentError):
-    """Erro no contexto de enriquecimento (asset DB, geo, etc.)."""
-
-    def __init__(self, message: str, context_key: str | None = None) -> None:
-        self.context_key = context_key
-        msg = message
-        if context_key:
-            msg = f"Contexto '{context_key}': {message}"
-        super().__init__(msg)
-
-
 __all__ = [
-    "EnrichmentContextError",
     "EnrichmentError",
     "EnrichmentTimeoutError",
     "PluginDependencyError",
