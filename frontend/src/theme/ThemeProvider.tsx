@@ -4,7 +4,7 @@
  * Sem lógica de negócio — apenas infraestrutura de tema.
  */
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from "react";
-import { colors, tokensCss } from "../design-system";
+import { tokensCss } from "../design-system";
 
 export type ThemeMode = "dark" | "light";
 
@@ -35,6 +35,3 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 export function useTheme() {
   return useContext(ThemeContext);
 }
-
-/** Aplicar fundo global do tema. */
-export const globalBackground = { background: colors.background, minHeight: "100vh" };

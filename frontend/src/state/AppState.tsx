@@ -3,7 +3,7 @@
  * Contexto global de estado da aplicação. Estrutura vazia, sem lógica.
  * Contém apenas a forma (auth stub, density, time range) para futura conexão.
  */
-import { createContext, ReactNode, useContext, useState } from "react";
+import { createContext, ReactNode, useState } from "react";
 import { density } from "../design-system";
 
 export type DensityMode = "compact" | "comfortable";
@@ -39,9 +39,4 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     </AppStateContext.Provider>
   );
 }
-
-export function useAppState() {
-  return useContext(AppStateContext);
-}
-
 export { density };
