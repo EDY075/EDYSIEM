@@ -96,19 +96,4 @@ export const colors = {
   info: "var(--severity-info)",
 } as const;
 
-export const gradients = {
-  card: "linear-gradient(155deg, color-mix(in srgb, var(--color-accent) 10%, transparent) 0%, transparent 52%)",
-  topAccent: "linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--color-accent) 55%, transparent) 50%, transparent 100%)",
-  map: "radial-gradient(circle at 50% 40%, var(--color-map-core) 0%, var(--color-map-edge) 65%, var(--color-bg) 100%)",
-} as const;
-
-export const glows = {
-  accent: "0 0 20px color-mix(in srgb, var(--color-accent) 20%, transparent)",
-  online: "0 0 10px color-mix(in srgb, var(--status-online) 50%, transparent)",
-  warning: "0 0 10px color-mix(in srgb, var(--severity-medium) 45%, transparent)",
-  critical: "0 0 18px color-mix(in srgb, var(--severity-critical) 30%, transparent)",
-  high: "0 0 18px color-mix(in srgb, var(--severity-high) 30%, transparent)",
-} as const;
-
-export type ColorToken = typeof colors;
 export type SeverityColor = keyof typeof colors.severity;

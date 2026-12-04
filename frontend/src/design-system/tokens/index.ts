@@ -70,13 +70,6 @@ export const elevation = {
   overlay: "var(--elevation-overlay)",
   focus: "0 0 0 3px var(--color-accent-subtle)",
 } as const;
-export const shadows = {
-  sm: "var(--elevation-floating)",
-  md: "var(--elevation-floating)",
-  lg: "var(--elevation-overlay)",
-  glow: "0 0 0 1px rgba(47,129,247,0.4), 0 0 12px rgba(47,129,247,0.3)",
-} as const;
-
 export const zIndex = {
   sidebar: 100,
   topbar: 200,

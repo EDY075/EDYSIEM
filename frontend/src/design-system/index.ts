@@ -6,7 +6,7 @@
 // Tokens
 export { colors } from "./tokens/colors";
 export type { SeverityColor } from "./tokens/colors";
-export { density, elevation, motion, radii, shadows, spacing, typography, zIndex } from "./tokens";
+export { density, elevation, motion, radii, spacing, typography, zIndex } from "./tokens";
 export { tokensCss } from "./tokens/tokensCss";
 
 // Componentes base (UI 3.1)
@@ -38,8 +38,8 @@ export type { DataTableProps, DataColumn } from "./components/DataTable";
 export { EmptyState, LoadingSkeleton, Toolbar } from "./components/feedback";
 
 // Overlays (UI 3.4)
-export { Drawer, Modal } from "./components/overlays";
-export type { DrawerProps, ModalProps } from "./components/overlays";
+export { Drawer } from "./components/overlays";
+export type { DrawerProps } from "./components/overlays";
 
 // Timeline / Activity (UI 3.4)
 export { Timeline, ActivityFeed } from "./components/Timeline";
