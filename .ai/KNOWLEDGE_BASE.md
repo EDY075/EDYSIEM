@@ -9,7 +9,7 @@
 ## CI dependency baseline
 
 - `pytest==9.1.1` requires `pytest-asyncio==1.4.0`; the prior `0.25.3` pin was incompatible with pytest 9.
-- Current Starlette test client requires `httpx2==2.9.1` in the test environment. Keep it in the `dev` extra so production runtime dependencies stay unchanged.
+- Current Starlette test client requires `httpx2==2.18.0` in the test environment. Keep it in the `dev` extra so production runtime dependencies stay unchanged.
 
 ## Release discipline
 
